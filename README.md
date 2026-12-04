@@ -76,3 +76,7 @@ The resume PDF is included as `Sanjay-Kumar-Resume.pdf`. Update it separately wh
 - Removed the colored text labels from all animated pointers; only five small pointers remain, each with its own color.
 - Pointers now follow the live text insertion position while their assigned content is typed, instead of staying parked over a card.
 - Five content targets are processed concurrently, with a faster typewriter cadence and shorter transitions between build waves.
+
+
+## V9 packaging and pointer cleanup
+All site files and images/icons are in the repository root; there is no `assets/` directory. Agent cursors are plain colored arrow pointers without circular halos or labels.

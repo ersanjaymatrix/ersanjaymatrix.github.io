@@ -387,12 +387,7 @@ body.agent-tour-active .agent-workbench{opacity:1;visibility:visible;transform:t
  color:var(--agent-color);text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 0 8px color-mix(in srgb,var(--agent-color) 48%,transparent);
  transform-origin:20% 20%;
 }
-.agent-cursor::before{
- content:"";position:absolute;left:-5px;top:-5px;width:30px;height:30px;
- border:1px solid color-mix(in srgb,var(--agent-color) 48%,transparent);
- border-radius:50%;opacity:.5;pointer-events:none;
- animation:agent-pointer-pulse 1.5s ease-out infinite
-}
+
 .agent-cursor.agent-clicking .cursor-pointer{animation:agent-pointer-tap .22s ease-out}
 @keyframes agent-pointer-pulse{
  0%{transform:scale(.55);opacity:.65}
