@@ -89,45 +89,283 @@ const agentStatusCount=document.getElementById("agentStatusCount");
 const agentFocusFrame=document.getElementById("agentFocusFrame");
 const agentFocusLabel=document.getElementById("agentFocusLabel");
 const agentLogText=document.getElementById("agentLogText");
+
 const agentCursors=[...document.querySelectorAll(".agent-cursor")];
-const tourSteps=[
- {selector:".hero-content",label:"HERO / INTRODUCTION",message:"Layout + content agents are composing the introduction",log:"Building hero layout · writing profile intro · arranging actions",duration:3600},
- {selector:".about-copy",label:"ABOUT / PROFILE",message:"Profile agent is structuring the professional story",log:"Organising background · refining profile content · checking hierarchy",duration:3000},
- {selector:".experience-list",label:"EXPERIENCE / CAREER",message:"Experience agent is assembling the career timeline",log:"Mapping roles · aligning dates · generating experience blocks",duration:3300},
- {selector:".stack-track",label:"TECH STACK / SKILLS",message:"UI agent is grouping skills into visual modules",log:"Grouping Java · Spring Boot · AWS · GenAI · frontend skills",duration:3000},
- {selector:".projects-grid",label:"PROJECTS / WORK",message:"Project agent is arranging project cards and details",log:"Composing project cards · connecting technologies · validating links",duration:3300},
- {selector:".contact-actions",label:"CONTACT / INTEGRATION",message:"Integration and QA agents are checking contact actions",log:"Checking email actions · profile links · responsive layout",duration:3000}
-];
-let tourRunning=false,tourTimers=[],activeTarget=null;
-function later(fn,ms){const id=setTimeout(fn,ms);tourTimers.push(id);return id}
-function moveAgents(rect){
- const p=[[rect.left+rect.width*.18,rect.top+4],[rect.left+rect.width*.82,rect.top+8],[rect.left+rect.width*.52,rect.bottom-3],[rect.left+4,rect.top+rect.height*.58],[rect.right-4,rect.top+rect.height*.62]];
- agentCursors.forEach((c,i)=>{c.style.left=`${Math.max(8,Math.min(innerWidth-90,p[i][0]))}px`;c.style.top=`${Math.max(80,Math.min(innerHeight-45,p[i][1]))}px`})
+let tourAudioContext=null;
+let tourSoundEnabled=true;
+const typedTextSpans=[];
+function getTourAudio(){
+ if(!tourSoundEnabled)return null;
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtx)return null;
+ if(!tourAudioContext)tourAudioContext=new AudioCtx();
+ if(tourAudioContext.state==="suspended")tourAudioContext.resume().catch(()=>{});
+ return tourAudioContext;
 }
-function placeFrame(el){if(!el||!tourRunning)return;const r=el.getBoundingClientRect(),pad=8;
- agentFocusFrame.style.left=`${Math.max(6,r.left-pad)}px`;agentFocusFrame.style.top=`${Math.max(70,r.top-pad)}px`;
- agentFocusFrame.style.width=`${Math.min(innerWidth-12,r.width+pad*2)}px`;agentFocusFrame.style.height=`${Math.min(innerHeight-80,r.height+pad*2)}px`;moveAgents(r)}
-function updateFrame(){if(activeTarget&&tourRunning)placeFrame(activeTarget)}
-function resetTour(){tourTimers.forEach(clearTimeout);tourTimers=[];if(activeTarget)activeTarget.classList.remove("agent-highlight");activeTarget=null;tourRunning=false;document.body.classList.remove("agent-tour-active");agentFocusFrame.classList.remove("active");tourButton.innerHTML='<span>✣</span> Start AI Build Tour';agentStatusMessage.textContent="Agents standing by";agentStatusCount.textContent="READY";agentLogText.textContent="Preparing agents…";agentCursors.forEach(c=>{c.style.left="50%";c.style.top="50%"});window.removeEventListener("scroll",updateFrame);window.removeEventListener("resize",updateFrame)}
-function finishTour(){agentStatusMessage.textContent="Portfolio build tour completed";agentStatusCount.textContent="DONE";agentLogText.textContent="All sections inspected · portfolio ready";agentFocusLabel.textContent="BUILD COMPLETE";tourToast.textContent="All portfolio sections completed.";tourToast.classList.add("show");later(()=>{if(!tourRunning)return;resetTour();tourToast.classList.remove("show");document.querySelector("#home")?.scrollIntoView({behavior:"smooth",block:"start"})},2200)}
-function runStep(i){if(!tourRunning)return;if(i>=tourSteps.length){finishTour();return}const s=tourSteps[i],el=document.querySelector(s.selector);if(!el){later(()=>runStep(i+1),350);return}
- if(activeTarget)activeTarget.classList.remove("agent-highlight");activeTarget=el;el.classList.add("agent-highlight");agentStatusMessage.textContent=s.message;agentStatusCount.textContent=`${i+1} / ${tourSteps.length}`;agentFocusLabel.textContent=s.label;agentLogText.textContent=s.log;tourToast.textContent=s.message;tourToast.classList.add("show");el.scrollIntoView({behavior:"smooth",block:"center"});later(()=>{if(tourRunning){placeFrame(el);agentFocusFrame.classList.add("active")}},550);later(()=>runStep(i+1),s.duration)}
-function startTour(){if(tourRunning){resetTour();tourToast.classList.remove("show");return}tourRunning=true;document.body.classList.add("agent-tour-active");tourButton.innerHTML='<span>◉</span> Stop Tour';agentStatusMessage.textContent="Five agents collaborating";agentStatusCount.textContent="STARTING";agentLogText.textContent="Layout · Content · UI · Interaction · QA agents online";agentFocusFrame.classList.add("active");window.addEventListener("scroll",updateFrame,{passive:true});window.addEventListener("resize",updateFrame);later(()=>runStep(0),650)}
+function playTourTone(frequency=620,duration=.035,volume=.018,type="sine"){
+ const ctx=getTourAudio();if(!ctx)return;
+ const osc=ctx.createOscillator(),gain=ctx.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(frequency,ctx.currentTime);
+ gain.gain.setValueAtTime(.0001,ctx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(volume,ctx.currentTime+.006);
+ gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);
+ osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration+.01);
+}
+function playDrawSound(){
+ const ctx=getTourAudio();if(!ctx)return;
+ const osc=ctx.createOscillator(),gain=ctx.createGain();
+ osc.type="sine";osc.frequency.setValueAtTime(440,ctx.currentTime);
+ osc.frequency.exponentialRampToValueAtTime(880,ctx.currentTime+.22);
+ gain.gain.setValueAtTime(.0001,ctx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.025);
+ gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.26);
+ osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.28);
+}
+function moveCursorAlongText(cursor,span,charIndex){
+ if(!cursor||!span)return;
+ const textNode=span.firstChild;
+ if(!textNode||!textNode.length)return;
+ const offset=Math.max(0,Math.min(textNode.length-1,charIndex-1));
+ const range=document.createRange();
+ range.setStart(textNode,offset);
+ range.setEnd(textNode,Math.min(textNode.length,offset+1));
+ const rect=range.getBoundingClientRect();
+ if(!rect.width&&!rect.height)return;
+ const x=Math.max(10,Math.min(innerWidth-14,rect.left+Math.max(2,rect.width*.7)));
+ const y=Math.max(80,Math.min(innerHeight-14,rect.top+rect.height*.72));
+ cursor.style.left=`${x}px`;
+ cursor.style.top=`${y}px`;
+}
+function typeTextInElement(element,done,agentIndex=0){
+ const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
+ const nodes=[];let node;
+ while((node=walker.nextNode())){
+   if(node.nodeValue.trim())nodes.push(node);
+ }
+ const queue=[];
+ nodes.forEach(textNode=>{
+   const original=textNode.nodeValue;
+   const span=document.createElement("span");
+   span.className="agent-typed-text";
+   span.textContent="";
+   textNode.parentNode.replaceChild(span,textNode);
+   typedTextSpans.push({span,original});
+   queue.push({span,original,index:0});
+ });
+ let q=0,typedSinceSound=0;
+ const cursor=agentCursors[agentIndex];
+ function typeNext(){
+   if(!tourRunning){done?.();return}
+   if(q>=queue.length){done?.();return}
+   const item=queue[q];
+   if(item.index>=item.original.length){q++;typeNext();return}
+   item.span.textContent+=item.original.charAt(item.index++);
+   moveCursorAlongText(cursor,item.span,item.index);
+   typedSinceSound++;
+   if(typedSinceSound>=9){typedSinceSound=0;playTourTone(590+agentIndex*35,.018,.005,"triangle")}
+   later(typeNext,6);
+ }
+ typeNext();
+}
+function restoreTypedText(){
+ typedTextSpans.forEach(({span,original})=>{
+   if(span.parentNode)span.parentNode.replaceChild(document.createTextNode(original),span);
+ });
+ typedTextSpans.length=0;
+}
+const tourSteps=[
+ {selector:".hero-main",targets:".hero-meta,h1,.hero-tagline,.role-list,.hero-description,.hero-buttons,.hero-profile-card",label:"INTRODUCTION / ABOUT",message:"Profile agents are assembling the introduction and personal story",log:"Composing the profile · aligning engineering, ambition and community"},
+ {selector:".hero-success-grid",targets:".hero-success-heading,.hero-success-grid article,.hero-signoff",label:"WHAT SUCCESS MEANS",message:"Story agent is shaping the three ambitions",log:"Professional excellence · financial independence · people and impact"},
+ {selector:".experience-list",targets:".section-title h2,.experience-card",label:"01 / PROFESSIONAL EXPERIENCE",message:"Experience agents are assembling roles, client work and delivery highlights",log:"EPAM · UBS Wealth Management · Infosys · Amazon · Air Canada"},
+ {selector:".stack-track",targets:".section-title h2,.stack-category",label:"02 / TECH SKILLS",message:"Skills agents are grouping technologies into capability areas",log:"Java · Spring Boot · AWS · React · Spring AI · GenAI"},
+ {selector:".journey-timeline",targets:".section-title h2,.journey-item,.journey-finale",label:"03 / JOURNEY SO FAR",message:"Timeline agent is connecting each milestone",log:"JNV Gonda · JNV Pune · MNNIT · Infosys · EPAM"},
+ {selector:".cert-grid",targets:".section-title h2,.cert-card",label:"CERTIFICATIONS",message:"Credential agent is arranging the certification milestones",log:"Anthropic · Microsoft · developer and architecture foundations"},
+ {selector:".projects-grid",targets:".section-title h2,.project-card",label:"WHAT I'M BUILDING",message:"Project agents are assembling products and community work",log:"We Are Navodayan · HomeKart · WorkMate AI"},
+ {selector:".contact-icon-links",targets:".footer-message h3,.contact-icon-links a,.contact-handle",label:"CONTACT / SOCIAL LINKS",message:"Integration and QA agents are validating every contact point",log:"Email · phone · GitHub · X · Instagram · resume"}
+];
+const agentRows=[...document.querySelectorAll(".agent-workflow-row")];
+const agentQueueStatus=document.getElementById("agentQueueStatus");
+const agentCurrentTask=document.getElementById("agentCurrentTask");
+const agentWaveProgress=document.getElementById("agentWaveProgress");
+let tourRunning=false,tourTimers=[],activeTarget=null,scrollAnimationFrame=null,activeBuildTargets=[];
+function later(fn,ms){const id=setTimeout(fn,ms);tourTimers.push(id);return id}
+function glideToElement(el,duration=850){
+ if(!el||!tourRunning)return;
+ if(scrollAnimationFrame)cancelAnimationFrame(scrollAnimationFrame);
+ const targetTop=window.scrollY+el.getBoundingClientRect().top-(window.innerHeight*.32);
+ const startTop=window.scrollY,delta=targetTop-startTop,start=performance.now();
+ function frame(now){
+   if(!tourRunning)return;
+   const progress=Math.min(1,(now-start)/duration);
+   const eased=progress<.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;
+   window.scrollTo(0,startTop+delta*eased);
+   if(progress<1)scrollAnimationFrame=requestAnimationFrame(frame);
+ }
+ scrollAnimationFrame=requestAnimationFrame(frame);
+}
+function setAgentRow(index,state,progress){
+ const row=agentRows[index];if(!row)return;
+ row.classList.toggle("working",state==="working");
+ row.classList.toggle("complete",state==="complete");
+ row.querySelector("small").textContent=state==="working"?"Building":state==="complete"?"Complete":"Standby";
+ row.querySelector("em").style.width=`${progress}%`;
+}
+function resetAgentRows(){
+ agentRows.forEach((row,i)=>{row.classList.remove("working","complete");row.querySelector("small").textContent="Waiting";row.querySelector("em").style.width="0%"});
+ if(agentQueueStatus)agentQueueStatus.textContent="IDLE";
+ if(agentCurrentTask)agentCurrentTask.textContent="Waiting for build sequence";
+ if(agentWaveProgress)agentWaveProgress.textContent="0%";
+}
+function moveCursorTo(cursor,element,index){
+ if(!cursor||!element)return;
+ const r=element.getBoundingClientRect();
+ const x=Math.max(22,Math.min(innerWidth-70,r.left+r.width*(index%2?.76:.24)));
+ const y=Math.max(90,Math.min(innerHeight-72,r.top+Math.min(r.height*.42,55)));
+ cursor.style.left=`${x}px`;cursor.style.top=`${y}px`;
+ cursor.classList.add("agent-clicking");
+ later(()=>cursor.classList.remove("agent-clicking"),380);
+}
+function getBuildTargets(step,section){
+ const scope=section.closest("section")||section;
+ return [...scope.querySelectorAll(step.targets)]
+  .filter((el,i,all)=>el.offsetWidth>0&&el.offsetHeight>0&&all.indexOf(el)===i)
+  .filter(el=>!el.closest(".agent-stage"));
+}
+function clearBuildClasses(){
+ restoreTypedText();
+ document.querySelectorAll(".agent-pending,.agent-assembling,.agent-built").forEach(el=>{
+   el.classList.remove("agent-pending","agent-assembling","agent-built");
+   el.removeAttribute("data-agent-stamp");
+ });
+ activeBuildTargets=[];
+}
+function finishTour(){
+ if(!tourRunning)return;
+ if(agentStatusMessage)agentStatusMessage.textContent="Build sequence completed";
+ if(agentStatusCount)agentStatusCount.textContent="DONE";
+ if(agentLogText)agentLogText.textContent="All sections assembled · quality checks complete";
+ if(agentQueueStatus)agentQueueStatus.textContent="COMPLETE";
+ if(agentCurrentTask)agentCurrentTask.textContent="All portfolio components checked";
+ if(agentWaveProgress)agentWaveProgress.textContent="100%";
+ agentRows.forEach((row,i)=>setAgentRow(i,"complete",100));
+ tourToast.textContent="All sections assembled. Thanks for exploring.";
+ tourToast.classList.add("show");
+ later(()=>{if(!tourRunning)return;resetTour();clearBuildClasses();tourToast.classList.remove("show");document.querySelector("#home")?.scrollIntoView({behavior:"smooth",block:"start"})},2800);
+}
+function runBuildWave(stepIndex,waveIndex,targets,waveCount){
+ if(!tourRunning)return;
+ if(waveIndex>=waveCount){later(()=>runStep(stepIndex+1),350);return}
+ const group=targets.slice(waveIndex*5,waveIndex*5+5);
+ const centerTarget=group[Math.floor(group.length/2)]||activeTarget;
+ glideToElement(centerTarget,680);
+ later(()=>{
+   if(!tourRunning)return;
+   let completed=0;
+   group.forEach((target,agentIndex)=>{
+     const cursor=agentCursors[agentIndex];
+     moveCursorTo(cursor,target,agentIndex);
+     target.classList.remove("agent-pending","agent-built");
+     target.classList.add("agent-assembling");
+     target.setAttribute("data-agent-stamp","WRITING");
+     playDrawSound();
+     const title=(target.innerText||target.textContent||"component").trim().replace(/\s+/g," ").slice(0,42);
+     if(agentCurrentTask)agentCurrentTask.textContent=`${["Layout","Content","UI design","Interaction","QA"][agentIndex]} agent · ${title}`;
+     typeTextInElement(target,()=>{
+       if(!tourRunning)return;
+       target.classList.remove("agent-assembling");
+       target.classList.add("agent-built");
+       target.setAttribute("data-agent-stamp","BUILT ✓");
+       playTourTone(880,.11,.025,"sine");
+       completed++;
+       setAgentRow(agentIndex,"complete",100);
+       if(agentStatusMessage)agentStatusMessage.textContent=`${["Layout","Content","UI design","Interaction","QA"][agentIndex]} agent completed a component`;
+       if(agentLogText)agentLogText.textContent=`${title} · component assembled`;
+       if(agentCurrentTask)agentCurrentTask.textContent=`Completed: ${title}`;
+       if(completed===group.length){
+         later(()=>runBuildWave(stepIndex,waveIndex+1,targets,waveCount),180);
+       }
+       later(()=>{target.classList.remove("agent-built");target.removeAttribute("data-agent-stamp")},1100);
+     },agentIndex);
+   });
+   for(let j=group.length;j<5;j++){
+     setAgentRow(j,"complete",100);
+     const cursor=agentCursors[j];if(cursor)cursor.style.opacity=".25";
+   }
+   later(()=>agentCursors.forEach(c=>c.style.opacity="1"),1000);
+ },700);
+}
+function runStep(i){
+ if(!tourRunning)return;
+ if(i>=tourSteps.length){finishTour();return}
+ const step=tourSteps[i],section=document.querySelector(step.selector);
+ if(!section){later(()=>runStep(i+1),300);return}
+ if(activeTarget)activeTarget.classList.remove("agent-highlight");
+ activeTarget=section;section.classList.add("agent-highlight");
+ if(agentStatusMessage)agentStatusMessage.textContent=step.message;
+ if(agentStatusCount)agentStatusCount.textContent=`${i+1} / ${tourSteps.length}`;
+ if(agentFocusLabel)agentFocusLabel.textContent=step.label;
+ if(agentLogText)agentLogText.textContent=step.log;
+ tourToast.textContent=step.message;tourToast.classList.add("show");
+ const targets=getBuildTargets(step,section);
+ activeBuildTargets=targets;
+ targets.forEach(el=>el.classList.add("agent-pending"));
+ glideToElement(section,900);
+ const waveCount=Math.max(1,Math.ceil(targets.length/5));
+ if(agentQueueStatus)agentQueueStatus.textContent="PREPARING";
+ later(()=>runBuildWave(i,0,targets,waveCount),750);
+}
+function resetTour(){
+ tourTimers.forEach(clearTimeout);tourTimers=[];
+ if(scrollAnimationFrame)cancelAnimationFrame(scrollAnimationFrame);
+ if(activeTarget)activeTarget.classList.remove("agent-highlight");
+ activeTarget=null;tourRunning=false;
+ document.body.classList.remove("agent-tour-active");
+ agentFocusFrame.classList.remove("active");
+ clearBuildClasses();resetAgentRows();
+ tourButton.innerHTML='<span>✣</span> Watch AI Agents Build';
+ if(agentStatusMessage)agentStatusMessage.textContent="Agents standing by";
+ if(agentStatusCount)agentStatusCount.textContent="READY";
+ if(agentLogText)agentLogText.textContent="Preparing agents…";
+ agentCursors.forEach(c=>{c.style.left="50%";c.style.top="50%";c.style.opacity="1";c.classList.remove("agent-clicking")});
+ window.removeEventListener("resize",updateAgentPositions);
+}
+function updateAgentPositions(){
+ if(!tourRunning)return;
+ // Keep each agent cursor attached to its current component while the page scrolls.
+ const active=[...document.querySelectorAll(".agent-assembling")];
+ active.forEach((el,i)=>moveCursorTo(agentCursors[i%5],el,i%5));
+}
+function startTour(){
+ if(tourRunning){resetTour();tourToast.classList.remove("show");return}
+ // The click is the browser's user gesture: initialise audio here so later typing/draw sounds can play.
+ getTourAudio();
+ playTourTone(480,.075,.012,"sine");
+ tourRunning=true;
+ document.body.classList.add("agent-tour-active");
+ tourButton.innerHTML='<span>◉</span> Stop Build Tour';
+ if(agentStatusMessage)agentStatusMessage.textContent="Five agents online · coordinating tasks";
+ if(agentStatusCount)agentStatusCount.textContent="INITIALISING";
+ if(agentLogText)agentLogText.textContent="Layout · Content · UI · Interaction · QA agents online";
+ if(agentQueueStatus)agentQueueStatus.textContent="ONLINE";
+ if(agentCurrentTask)agentCurrentTask.textContent="Mapping portfolio components";
+ agentCursors.forEach((c,i)=>{c.style.left=`${18+i*16}%`;c.style.top=`${32+(i%2)*12}%`;c.style.opacity="1"});
+ window.addEventListener("resize",updateAgentPositions);
+ later(()=>runStep(0),650);
+}
 tourButton.addEventListener("click",startTour);
-// Personalize links here before publishing.
+// Profile links and downloadable resume.
 const PROFILE = {
-  linkedin: "https://www.linkedin.com/in/ersanjaymatrix",
   email: "ersanjay426@gmail.com",
+  phone: "+918853671546",
   resume: "./Sanjay-Kumar-Resume.pdf"
 };
-const setLink = (id, url, fallbackMessage) => {
+const resumeLink = PROFILE.resume;
+["resumeButton", "footerResume"].forEach(id => {
   const el = document.getElementById(id);
-  if (!el) return;
-  if (url) el.href = url;
-  else el.addEventListener("click", e => { e.preventDefault(); alert(fallbackMessage); });
-};
-["linkedinTop", "footerLinkedin"].forEach(id => setLink(id, PROFILE.linkedin, "Add your LinkedIn URL in script.js."));
-["emailTop", "emailButton", "talkButton", "footerEmail"].forEach(id => setLink(id, PROFILE.email ? `mailto:${PROFILE.email}` : "", "Add your email address in script.js."));
-["resumeButton", "footerResume"].forEach(id => setLink(id, PROFILE.resume, "Add your resume PDF path in script.js."));
-if (PROFILE.email) document.getElementById("footerEmail").textContent = PROFILE.email;
-document.getElementById("year").textContent = new Date().getFullYear();
+  if (el) {
+    el.href = resumeLink;
+    el.setAttribute("download", "Sanjay-Kumar-Resume.pdf");
+  }
+});
+const yearElement = document.getElementById("year");
+if (yearElement) yearElement.textContent = new Date().getFullYear();

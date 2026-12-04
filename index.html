@@ -3,115 +3,207 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sanjay Kumar — Java Software Engineer | Spring Boot | Microservices | AWS | Generative AI">
+  <meta name="description" content="Sanjay Kumar — Java Full Stack Developer | Java | Spring Boot | AWS | React | Generative AI">
   <meta name="theme-color" content="#f4eee3">
-  <title>Sanjay Kumar | Software Engineer</title>
+  <title>Sanjay Kumar | Java Full Stack & GenAI Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
   <div class="cursor-ring" id="cursorRing"></div>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Sanjay Kumar home"><span class="brand-photo">SK</span></a>
+    <a class="brand" href="#home" aria-label="Sanjay Kumar home"><span class="brand-photo"><img src="assets/sanjay-profile.jpg" alt="Sanjay Kumar"></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="main-nav" id="mainNav">
-      <a href="#about">About</a>
+      <a href="#experience">Professional</a>
+      <a href="#skills">Tech Skills</a>
+      <a href="#journey">Journey</a>
       <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
+      <a href="#certifications">Certifications</a>
       <a class="nav-contact" href="#contact">Get in Touch</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero" id="home">
+    <section class="hero hero-combined" id="home">
       <canvas id="networkCanvas" aria-hidden="true"></canvas>
-      <div class="hero-content">
-        <div class="hero-meta"><span class="availability-dot"></span> JAVA SOFTWARE ENGINEER <b>|</b> 5+ YEARS EXPERIENCE <b>|</b> INDIA</div>
-        <h1>Hey There!<br>I'm <span class="accent">Sanjay</span></h1>
-        <p class="hero-tagline">Driven by <span class="accent">Engineering.</span></p>
-        <div class="role-list"><span>Backend</span><i></i><span>Cloud</span><i></i><span>Microservices</span><i></i><span>GenAI</span></div>
-        <p class="hero-description">I build scalable backend applications and reliable distributed systems. Clean code, thoughtful architecture, and long-term maintainability over quick fixes.</p>
-        <div class="hero-buttons">
-          <a class="button button-red" href="#projects">View Work</a>
-          <a class="button button-outline" href="#" id="resumeButton">Resume</a>
-          <a class="button button-outline" href="#contact">Get in Touch</a>
+      <div class="hero-main">
+        <div class="hero-content">
+          <div class="hero-meta"><span class="availability-dot"></span> JAVA SOFTWARE ENGINEER <b>|</b> 5+ YEARS EXPERIENCE <b>|</b> INDIA</div>
+          <h1>Hey There!<br>I'm <span class="accent">Sanjay</span></h1>
+          <p class="hero-tagline">Driven by <span class="accent">Engineering & AI.</span></p>
+          <div class="role-list"><span>Java Backend</span><i></i><span>Cloud & AWS</span><i></i><span>React</span><i></i><span>GenAI</span></div>
+          <p class="hero-description">I build enterprise backend applications with Java, Spring Boot, microservices, Kafka and AWS. I'm expanding into full-stack engineering and AI-enabled applications with Spring AI, LangChain4j and modern LLM capabilities.</p>
+          <div class="hero-buttons">
+            <a class="button button-red" href="#projects">View Work</a>
+            <a class="button button-outline" href="#" id="resumeButton">Resume</a>
+            <a class="button button-outline" href="#contact">Get in Touch</a>
+          </div>
         </div>
-        <div class="social-links">
-          <a href="https://github.com/sanjay-dynasty" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">⌘</a>
-          <a href="#" id="linkedinTop" aria-label="LinkedIn" title="LinkedIn">in</a>
-          <a href="mailto:your.email@example.com" id="emailTop" aria-label="Email" title="Email">✉</a>
+        <aside class="hero-profile-card reveal">
+          <div class="hero-profile-top"><img src="assets/sanjay-profile.jpg" alt="Sanjay Kumar"><div><span class="hero-card-kicker">A LITTLE ABOUT ME</span><h2>Engineer.<br><em>Builder. Connector.</em></h2><span class="hero-handle">@ersanjaymatrix</span></div></div>
+          <p>Currently at <strong>EPAM Systems</strong>, working on an enterprise UBS Wealth Management engagement. I enjoy solving backend problems, learning how products grow and exploring where technology can create meaningful impact.</p>
+          <p>Beyond engineering, I'm open to exploring <strong>startups and early-stage teams</strong>, and building <strong>We Are Navodayan</strong> — a community for connection, opportunities and social engagement.</p>
+          <a class="hero-community-link" href="https://www.instagram.com/we_are_navodayan" target="_blank" rel="noopener noreferrer">Explore We Are Navodayan <span>↗</span></a>
+        </aside>
+      </div>
+      <div class="hero-success reveal">
+        <div class="hero-success-heading"><span>MY PERSONAL DEFINITION OF SUCCESS</span><p>Three ambitions that keep me moving forward.</p></div>
+        <div class="hero-success-grid">
+          <article><span>01</span><h3>Professional excellence</h3><p>Build a premium engineering profile through deep technical skills, product thinking and meaningful work.</p></article>
+          <article><span>02</span><h3>Financial independence</h3><p>Create long-term wealth through business, entrepreneurship and products that solve real problems.</p></article>
+          <article><span>03</span><h3>People & impact</h3><p>Earn recognition by creating value for people and growing a community that brings others together.</p></article>
         </div>
+        <div class="hero-signoff">Still learning. Still building. <em>Only getting started.</em></div>
       </div>
       <div class="hero-decoration"><span class="decor-ring"></span><span class="decor-cross">＋</span></div>
-      <a class="scroll-hint" href="#about"><span></span> SCROLL TO EXPLORE</a>
+      <a class="scroll-hint" href="#experience"><span></span> SCROLL TO EXPLORE</a>
     </section>
 
-    <section class="section about-section" id="about">
-      <div class="section-inner">
-        <div class="section-title reveal"><span>01 / ABOUT</span><h2>About <em>Me</em></h2></div>
-        <div class="about-copy reveal">
-          <p>I'm a <strong>Software Engineer</strong> and <strong>MNNIT Allahabad</strong> alumnus with 5+ years of experience in software development. I've worked on enterprise applications, backend services, REST APIs and data integration.</p>
-          <p>My core strength is <strong>end-to-end backend engineering</strong>: designing maintainable services, implementing business logic, integrating APIs and troubleshooting application issues. I currently work at <strong>EPAM Systems</strong>, having previously worked at <strong>Infosys</strong>.</p>
-          <p>I'm actively expanding my skill set into <em>Generative AI</em> — exploring LLM integration, RAG, AI agents and MCP — while developing frontend skills with JavaScript and React.</p>
-          <p>My engineering philosophy is simple: <strong>readable over clever, predictable over magic, and maintainable over shortcuts.</strong></p>
-        </div>
-      </div>
-    </section>
 
-    <section class="section experience-section" id="experience">
+
+    
+
+
+    
+    
+
+
+<section class="section experience-section" id="experience">
       <div class="section-inner">
-        <div class="section-title reveal"><span>02 / CAREER</span><h2>Professional <em>Experience</em></h2></div>
+        <div class="section-title reveal"><span>01 / PROFESSIONAL EXPERIENCE</span><h2>Professional <em>Experience</em></h2></div>
         <div class="experience-list">
           <article class="experience-card reveal">
-            <div class="experience-heading"><div><h3>EPAM Systems</h3><p class="role accent">Software Engineer A2</p><p class="location">Pune, India</p></div><time>Sep 2026 — Present</time></div>
-            <p>Working as a software engineer on enterprise application development. Project assignment: UBS. Focused on strengthening Java, Spring Boot, microservices and engineering practices in a financial-services environment.</p>
-            <div class="mini-tags"><span>Java</span><span>Spring Boot</span><span>Microservices</span><span>Enterprise Applications</span></div>
+            <div class="experience-heading"><div><h3>EPAM Systems</h3><p class="role accent">Software Engineer A2</p><p class="location">Pune, India · Client: UBS AG</p></div><time>Sep 2026 — Present</time></div>
+            <p class="experience-summary">UBS Wealth Management | Production — Software Development</p>
+            <ul class="experience-points">
+              <li>Contributing to UBS Wealth Management staff-augmentation initiatives supporting mobile banking, backend APIs and platform-modernization workstreams.</li>
+              <li>Working in an enterprise financial-services environment focused on secure API integration, service reliability, performance optimization and Agile delivery.</li>
+              <li>Applying Java, Spring Boot, REST APIs, Spring Security and microservice architecture concepts across backend engineering and platform integration activities.</li>
+              <li>Building capability in AI-assisted engineering through Claude, prompt design, Model Context Protocol (MCP) and spec-driven development workflows.</li>
+            </ul>
+            <div class="mini-tags"><span>UBS Wealth Management</span><span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>Spring Security</span><span>Microservices</span><span>MCP</span></div>
           </article>
           <article class="experience-card reveal">
-            <div class="experience-heading"><div><h3>Infosys</h3><p class="role accent">Software Engineer</p><p class="location">India</p></div><time>Sep 2021 — May 2026</time></div>
-            <p>Worked on enterprise software projects involving backend development, REST APIs, application integration and data workflows across multiple business domains.</p>
-            <div class="mini-tags"><span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>AWS</span><span>Kafka</span></div>
+            <div class="experience-heading"><div><h3>Infosys Ltd.</h3><p class="role accent">Digital Specialist Engineer</p><p class="location">Client engagements: Amazon & Air Canada</p></div><time>Sep 2021 — May 2026</time></div>
+            <div class="client-project"><h4>Smart Agriculture Platform <span>· Amazon</span></h4>
+              <ul class="experience-points">
+                <li>Designed and built the platform from scratch, decomposing farmer onboarding, crop lifecycle, advisory and marketplace capabilities into independently deployable microservices.</li>
+                <li>Implemented crop-planning business logic for crop and variety selection, personalized plan creation and farming-activity tracking.</li>
+                <li>Integrated Amazon Cognito authentication with AWS Lambda, API Gateway, DynamoDB and S3 to support role-based workflows and data access.</li>
+                <li>Implemented Kafka event producers and consumers for crop updates, order processing and asynchronous notifications; used Amazon SNS for messaging and CloudWatch for operational monitoring.</li>
+              </ul>
+            </div>
+            <div class="client-project"><h4>Amazon Pay <span>· Amazon</span></h4>
+              <ul class="experience-points">
+                <li>Enhanced backend services and RESTful endpoints for Amazon Pay platform modernization, focusing on API migration, compatibility and service integration.</li>
+                <li>Implemented API migration and deprecation flows using Weblab experiments for controlled feature rollouts, request validation and customer-impact analysis.</li>
+                <li>Applied Java 8 Stream API and concurrency/multithreading techniques; optimized SQL queries to improve backend processing efficiency and API latency.</li>
+                <li>Added and maintained JUnit/Mockito unit tests; investigated production issues using structured logs, monitoring data, exception traces and service-level diagnostics.</li>
+              </ul>
+            </div>
+            <div class="client-project"><h4>Data Integration <span>· Air Canada</span></h4>
+              <ul class="experience-points">
+                <li>Maintained data-integration pipelines covering source extraction, transformation, schema/data validation and downstream processing across multiple systems.</li>
+                <li>Wrote SQL validation and reconciliation queries, optimized database operations and investigated data-quality defects during migration and production support.</li>
+              </ul>
+            </div>
+            <div class="mini-tags"><span>Java</span><span>Spring Boot</span><span>AWS</span><span>Kafka</span><span>REST APIs</span><span>SQL</span><span>JUnit</span><span>Mockito</span></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section stack-section" id="skills">
+<section class="section stack-section" id="skills">
       <div class="section-inner">
-        <div class="section-title reveal"><span>03 / TOOLKIT</span><h2>Tech <em>Stack</em></h2></div>
-        <div class="stack-track reveal">
-          <div class="stack-category"><h3>LANGUAGES & BACKEND</h3><div class="stack-items"><span>Java</span><span>Spring Boot</span><span>Microservices</span><span>REST APIs</span><span>Hibernate</span><span>JavaScript</span></div></div>
-          <div class="stack-category"><h3>CLOUD & MESSAGING</h3><div class="stack-items"><span>AWS</span><span>Kafka</span><span>Docker</span><span>S3</span><span>IAM</span><span>CloudWatch</span></div></div>
-          <div class="stack-category"><h3>DATA & ENGINEERING</h3><div class="stack-items"><span>SQL</span><span>DynamoDB</span><span>Redis</span><span>Git</span><span>Maven</span><span>JUnit</span></div></div>
-          <div class="stack-category"><h3>GENAI & FRONTEND — LEARNING</h3><div class="stack-items"><span>LLMs</span><span>Prompt Engineering</span><span>LangChain4j</span><span>RAG</span><span>MCP</span><span>React</span><span>HTML / CSS</span></div></div>
+        <div class="section-title reveal"><span>02 / TECHNICAL CAPABILITIES</span><h2>Technology <em>Stack</em></h2>
+          <p class="skills-intro">A backend-first full-stack profile, combining enterprise Java engineering, cloud-native services, frontend integration and practical Generative AI development.</p>
         </div>
+        <div class="skills-highlight-grid reveal">
+          <article class="skills-highlight"><span class="skills-number">01</span><h3>Backend Engineering</h3><p>Java, Spring Boot, REST APIs, microservices, security and persistence.</p></article>
+          <article class="skills-highlight"><span class="skills-number">02</span><h3>Cloud & Distributed Systems</h3><p>AWS services, Kafka, asynchronous processing and event-driven design.</p></article>
+          <article class="skills-highlight"><span class="skills-number">03</span><h3>Full Stack Development</h3><p>React, JavaScript, TypeScript, HTML, CSS and API integration.</p></article>
+          <article class="skills-highlight"><span class="skills-number">04</span><h3>Generative & Agentic AI</h3><p>LLM integration, LangChain4j, structured outputs, tool calling and MCP.</p></article>
+        </div>
+        <div class="stack-track reveal">
+          <div class="stack-category"><h3>PROGRAMMING LANGUAGES</h3><div class="stack-items"><span>Core Java</span><span>Java 8</span><span>Java 17</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span></div></div>
+          <div class="stack-category"><h3>JAVA BACKEND & FRAMEWORKS</h3><div class="stack-items"><span>Spring Boot</span><span>Spring Security</span><span>Spring Data JPA</span><span>Hibernate</span><span>Microservices</span><span>REST APIs</span><span>Dependency Injection</span><span>Spring AI</span></div></div>
+          <div class="stack-category"><h3>FRONTEND DEVELOPMENT</h3><div class="stack-items"><span>React</span><span>Functional Components</span><span>React Hooks</span><span>State Management</span><span>HTML5</span><span>CSS3</span><span>API Integration</span></div></div>
+          <div class="stack-category"><h3>GENERATIVE AI & AGENTIC AI</h3><div class="stack-items"><span>LLM API Integration</span><span>Claude API</span><span>LangChain4j</span><span>Prompt Engineering</span><span>Structured Outputs</span><span>Tool Calling</span><span>Agentic Workflows</span><span>Model Context Protocol (MCP)</span></div></div>
+          <div class="stack-category"><h3>CLOUD & AWS</h3><div class="stack-items"><span>AWS Lambda</span><span>API Gateway</span><span>Amazon Cognito</span><span>DynamoDB</span><span>Amazon S3</span><span>Amazon SNS</span><span>CloudWatch</span><span>Azure Fundamentals</span></div></div>
+          <div class="stack-category"><h3>MESSAGING & DISTRIBUTED SYSTEMS</h3><div class="stack-items"><span>Apache Kafka</span><span>Event-Driven Architecture</span><span>Asynchronous Processing</span><span>Producer / Consumer</span><span>Service Integration</span></div></div>
+          <div class="stack-category"><h3>DATABASES & PERSISTENCE</h3><div class="stack-items"><span>SQL</span><span>PostgreSQL</span><span>Relational Database Concepts</span><span>DynamoDB</span><span>JPA</span><span>Hibernate ORM</span><span>Query Optimization</span></div></div>
+          <div class="stack-category"><h3>TESTING, BUILD & DELIVERY</h3><div class="stack-items"><span>JUnit</span><span>Mockito</span><span>Maven</span><span>Postman</span><span>Git</span><span>CI/CD Concepts</span><span>Agile / Scrum</span></div></div>
+          <div class="stack-category"><h3>CORE ENGINEERING</h3><div class="stack-items"><span>OOP</span><span>Collections</span><span>DSA</span><span>Multithreading</span><span>Concurrency</span><span>Design Patterns</span><span>SOLID</span><span>LLD</span><span>HLD</span><span>Debugging</span><span>Production Support</span></div></div>
+        </div>
+        <p class="skills-footnote">Technologies reflect professional experience, project work and areas of active development.</p>
       </div>
     </section>
 
+<section class="section journey-section" id="journey">
+      <div class="section-inner">
+        <div class="section-title reveal"><span>03 / THE JOURNEY SO FAR</span><h2>Every chapter <em>builds the next.</em></h2>
+          <p class="skills-intro">A journey shaped by learning, new places, people, challenges and opportunities.</p>
+        </div>
+        <div class="journey-timeline reveal">
+          <article class="journey-item"><span class="journey-year">2009 — 2014</span><div><h3>Jawahar Navodaya Vidyalaya, Gonda</h3><p>School years that shaped my foundation, friendships, discipline and the Navodayan spirit.</p><small>Gonda, Uttar Pradesh</small></div></article>
+          <article class="journey-item"><span class="journey-year">2014 — 2016</span><div><h3>Jawahar Navodaya Vidyalaya, Pune</h3><p>A new place, new experiences and the continuation of my school journey.</p><small>Pune, Maharashtra</small></div></article>
+          <article class="journey-item"><span class="journey-year">2017 — 2021</span><div><h3>Motilal Nehru National Institute of Technology</h3><p>Engineering education, technical foundations and the beginning of my professional ambitions.</p><small>Prayagraj (Allahabad), Uttar Pradesh</small></div></article>
+          <article class="journey-item"><span class="journey-year">2021 — 2026</span><div><h3>Infosys</h3><p>My professional journey began here, contributing to enterprise technology engagements across Amazon and Air Canada.</p><small>Software engineering · Java · AWS · Microservices</small></div></article>
+          <article class="journey-item journey-current"><span class="journey-year">2026 — PRESENT</span><div><h3>EPAM Systems</h3><p>Continuing my journey as a Software Engineer, contributing to the UBS Wealth Management engagement while growing across backend, cloud, full-stack and GenAI engineering.</p><small>Current chapter · UBS</small></div></article>
+        </div>
+        <div class="journey-finale reveal"><span class="finale-orbit">✦</span><p>THE JOURNEY IS JUST GETTING STARTED</p><h3>Stay tuned.<br><em>Something big is in the making.</em></h3><span class="finale-caption">More learning. More building. More impact. Many more chapters to come.</span></div>
+      </div>
+    </section>
+
+    <section class="section certifications-section" id="certifications">
+      <div class="section-inner">
+        <div class="section-title reveal"><span>05 / CONTINUOUS LEARNING</span><h2>Certifications & <em>Credentials</em></h2><p class="skills-intro">Credentials across Anthropic AI development and architecture, Microsoft cloud and engineering, and foundational AI learning.</p></div>
+        <div class="cert-grid reveal">
+          <article class="cert-card cert-featured"><span class="cert-icon cert-anthropic"><span class="anthropic-mark">✳</span></span><div><span class="cert-status">NEWLY ACHIEVED</span><h3>Claude Certified Developer – Foundations (CCDV-F)</h3><p><strong>Anthropic</strong> · Developer foundation certification</p></div><span class="cert-year">2026</span></article>
+          <article class="cert-card"><span class="cert-icon cert-anthropic"><span class="anthropic-mark">✳</span></span><div><h3>Claude Certified Architect — Foundations (CCAF)</h3><p><strong>Anthropic</strong> · AI architecture foundations</p></div><span class="cert-year">2026</span></article>
+          <article class="cert-card"><span class="cert-icon cert-microsoft"><span class="ms-mark"><i></i><i></i><i></i><i></i></span></span><div><h3>Implement Spec-Driven Development Using GitHub Spec Kit</h3><p><strong>Microsoft</strong> · Spec-driven development</p></div><span class="cert-year">Completed</span></article>
+          <article class="cert-card"><span class="cert-icon cert-microsoft"><span class="ms-mark"><i></i><i></i><i></i><i></i></span></span><div><h3>Microsoft Certified: Azure Fundamentals (AZ-900)</h3><p><strong>Microsoft</strong> · Cloud fundamentals</p></div><span class="cert-year">Completed</span></article>
+        </div>
+        <p class="cert-note">Certification names are presented as supplied in my current profile. Credential verification links can be added when available.</p>
+      </div>
+    </section>
     <section class="section projects-section" id="projects">
       <div class="section-inner">
-        <div class="section-title reveal"><span>04 / SELECTED WORK</span><h2>What I'm <em>Building</em> and Fun Stuff</h2><p class="section-subtitle">Side projects, experiments, and things I'm learning.</p></div>
+        <div class="section-title reveal"><span>06 / SELECTED WORK</span><h2>What I'm <em>Building</em> and Fun Stuff</h2><p class="section-subtitle">Side projects, experiments, and things I'm learning.</p></div>
         <div class="projects-grid">
-          <article class="project-card reveal"><div class="project-visual visual-ai"><span>AI</span><i></i><b></b></div><div class="project-label">GENAI / LEARNING PROJECT</div><h3>GenAI Knowledge Assistant</h3><p>A Java and Spring Boot application concept for asking questions over documents using an LLM and retrieval-augmented generation.</p><div class="mini-tags"><span>Spring Boot</span><span>LangChain4j</span><span>RAG</span></div><a href="https://github.com/sanjay-dynasty" target="_blank" rel="noreferrer">GitHub ↗</a></article>
-          <article class="project-card reveal"><div class="project-visual visual-home"><span>H</span><i></i></div><div class="project-label">PERSONAL PROJECT</div><h3>HomeKart</h3><p>A hyperlocal e-commerce concept connecting customers with nearby stores and making local shopping more convenient.</p><div class="mini-tags"><span>Java</span><span>Backend APIs</span><span>E-commerce</span></div><a href="https://github.com/sanjay-dynasty" target="_blank" rel="noreferrer">GitHub ↗</a></article>
-          <article class="project-card reveal"><div class="project-visual visual-workmate"><span>↗</span><i></i></div><div class="project-label">AI ENGINEERING / LEARNING</div><h3>WorkMate AI</h3><p>An AI-assisted workflow project exploring structured outputs, tool calling and agentic application patterns.</p><div class="mini-tags"><span>Java</span><span>LLM API</span><span>Tool Calling</span></div><a href="https://github.com/sanjay-dynasty" target="_blank" rel="noreferrer">GitHub ↗</a></article>
+          <article class="project-card reveal project-community"><div class="project-visual visual-community"><img src="assets/we-are-navodayan.webp" alt="We Are Navodayan community emblem"></div><div class="project-label">COMMUNITY / SOCIAL IMPACT</div><h3>We Are Navodayan</h3><p>A community initiative to connect Navodayans across locations, encourage participation, share opportunities and create meaningful social engagement.</p><div class="mini-tags"><span>Community Building</span><span>Social Engagement</span><span>Digital Platform</span></div><a href="https://www.instagram.com/we_are_navodayan" target="_blank" rel="noopener noreferrer">Explore Community ↗</a></article>
+          <article class="project-card reveal"><div class="project-visual visual-home"><span>H</span><i></i></div><div class="project-label">PERSONAL PROJECT</div><h3>HomeKart</h3><p>A hyperlocal e-commerce concept connecting customers with nearby stores and making local shopping more convenient.</p><div class="mini-tags"><span>Java</span><span>Backend APIs</span><span>E-commerce</span></div><a href="https://github.com/ersanjaymatrix" target="_blank" rel="noreferrer">GitHub ↗</a></article>
+          <article class="project-card reveal"><div class="project-visual visual-workmate"><span>↗</span><i></i></div><div class="project-label">AI ENGINEERING / LEARNING</div><h3>WorkMate AI</h3><p>An AI-assisted workflow project exploring structured outputs, tool calling and agentic application patterns.</p><div class="mini-tags"><span>Java</span><span>LLM API</span><span>Tool Calling</span></div><a href="https://github.com/ersanjaymatrix" target="_blank" rel="noreferrer">GitHub ↗</a></article>
         </div>
-        <p class="project-note">Update each project card with its actual status, repository URL, screenshots and a live demo when available.</p>
+        <p class="project-note">A few things I am building, learning and growing — with more to come.</p>
       </div>
     </section>
 
     <section class="contact-section" id="contact">
-      <div class="contact-icon">♧</div>
-      <p class="eyebrow">05 / CONTACT</p>
-      <h2>Got an idea?</h2>
-      <p class="contact-subtitle">Let's turn it into something real.</p>
-      <div class="contact-actions"><a class="button button-red" id="talkButton" href="mailto:your.email@example.com">☏ Let's Talk</a><a class="button button-outline" id="emailButton" href="mailto:your.email@example.com">✉ Email Me</a></div>
-      <div class="footer-message"><h3>Let's build something <em>real.</em></h3><p>I'm interested in building impactful software and growing through challenging engineering work.</p>
-        <div class="footer-links"><a href="mailto:your.email@example.com" id="footerEmail">your.email@example.com</a><a href="#" id="footerLinkedin">LinkedIn</a><a href="https://github.com/sanjay-dynasty" target="_blank" rel="noreferrer">GitHub</a><a href="#" id="footerResume">Resume</a></div>
-        <small>© <span id="year"></span> Sanjay Kumar · Built with clarity and curiosity.</small>
+      <div class="contact-icon">✦</div>
+      <p class="eyebrow">07 / CONNECT</p>
+      <h2>Let's build something <em>meaningful.</em></h2>
+      <p class="contact-subtitle">Open to engineering opportunities, startup conversations, collaborations and community initiatives.</p>
+      <div class="contact-actions"><a class="button button-red" href="mailto:ersanjay426@gmail.com">✉ Email Me</a><a class="button button-outline" href="tel:+918853671546">☎ Call Me</a></div>
+      <div class="footer-message"><h3>Find me across the <em>internet.</em></h3><p>One identity · @ersanjaymatrix</p>
+        <div class="contact-icon-links">
+          <a href="mailto:ersanjay426@gmail.com" aria-label="Email Sanjay" title="Email · ersanjay426@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Email</span></a>
+          <a href="tel:+918853671546" aria-label="Call Sanjay" title="Phone · +91 8853671546"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-6-6l3-2-2-5Z"/></svg><span>Phone</span></a>
+          <a href="https://github.com/ersanjaymatrix" target="_blank" rel="noopener noreferrer" aria-label="GitHub ersanjaymatrix" title="GitHub · @ersanjaymatrix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.4-6-2.8M15 21v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.5.3 15 2a13 13 0 0 0-6 0C6.5.3 5.3.6 5.3.6a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7A3.4 3.4 0 0 0 9 17.1V21"/></svg><span>GitHub</span></a>
+          <a href="https://x.com/ersanjaymatrix" target="_blank" rel="noopener noreferrer" aria-label="X ersanjaymatrix" title="X · @ersanjaymatrix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4.5l11.5 18h-4.5L4 3Zm0 18 7-8m2-2 7-8"/></svg><span>X</span></a>
+          <a href="https://www.instagram.com/ersanjaymatrix" target="_blank" rel="noopener noreferrer" aria-label="Instagram ersanjaymatrix" title="Instagram · @ersanjaymatrix"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram</span></a>
+          <a href="https://www.instagram.com/we_are_navodayan" target="_blank" rel="noopener noreferrer" aria-label="We Are Navodayan community" title="We Are Navodayan · Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6m0-4c2.8-.5 5 1.5 5 4"/></svg><span>We Are Navodayan</span></a>
+          <a href="./Sanjay-Kumar-Resume.pdf" id="footerResume" download="Sanjay-Kumar-Resume.pdf" aria-label="Download resume" title="Download Resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span>Resume</span></a>
+        </div>
+        <div class="contact-handle">@ersanjaymatrix</div>
+        <small>© <span id="year"></span> Sanjay Kumar · Built with curiosity, consistency and purpose.</small>
       </div>
     </section>
   </main>
@@ -135,8 +227,19 @@
       <div class="agent-cursor agent-e"><span class="cursor-pointer">↖</span><b>QA AGENT</b></div>
     </div>
     <div class="agent-build-log" id="agentBuildLog"><span class="log-dot"></span><span id="agentLogText">Preparing agents…</span></div>
+    <aside class="agent-workbench" id="agentWorkbench" aria-live="polite">
+      <div class="agent-workbench-heading"><span>AGENT ORCHESTRATION</span><b id="agentQueueStatus">IDLE</b></div>
+      <div class="agent-workflow-list">
+        <div class="agent-workflow-row" data-agent-row="0"><i></i><span>Layout agent</span><small>Waiting</small><b><em></em></b></div>
+        <div class="agent-workflow-row" data-agent-row="1"><i></i><span>Content agent</span><small>Waiting</small><b><em></em></b></div>
+        <div class="agent-workflow-row" data-agent-row="2"><i></i><span>UI design agent</span><small>Waiting</small><b><em></em></b></div>
+        <div class="agent-workflow-row" data-agent-row="3"><i></i><span>Interaction agent</span><small>Waiting</small><b><em></em></b></div>
+        <div class="agent-workflow-row" data-agent-row="4"><i></i><span>QA agent</span><small>Waiting</small><b><em></em></b></div>
+      </div>
+      <div class="agent-workbench-foot"><span id="agentCurrentTask">Waiting for build sequence</span><span id="agentWaveProgress">0%</span></div>
+    </aside>
   </div>
-  <button class="page-tour" id="pageTour"><span>✣</span> Start AI Build Tour</button>
+  <button class="page-tour" id="pageTour"><span>✣</span> Watch AI Agents Build</button>
   <div class="tour-toast" id="tourToast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
