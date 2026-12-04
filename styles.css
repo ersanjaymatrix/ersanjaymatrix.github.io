@@ -28,3 +28,22 @@ body.agent-tour-active .agent-build-log{opacity:1;transform:translateY(0)}.log-d
 @keyframes agent-blink{50%{opacity:.35;box-shadow:0 0 0 7px #43d98b10}}@keyframes focus-sweep{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(100%);opacity:0}}@keyframes agent-target-pulse{from{filter:drop-shadow(0 0 0 #f3212b00)}to{filter:drop-shadow(0 0 9px #f3212b24)}}
 @media(max-width:650px){.agent-status{top:78px;left:12px;right:12px;justify-content:center;gap:7px;font-size:7px;padding:9px}.agent-status-title{display:none}.agent-build-log{left:12px;bottom:12px;font-size:8px}.agent-cursor b{font-size:7px}.agent-cursor .cursor-pointer{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.agent-focus-sweep,.agent-status-pulse,.log-dot{animation:none!important}.agent-focus-frame,.agent-cursor{transition:none!important}}
+
+/* Resume-derived profile sections */
+.profile-handle{display:inline-flex;align-items:center;gap:14px;margin-top:10px;padding:10px 14px;border:1px solid rgba(243,33,43,.22);border-radius:8px;background:rgba(243,33,43,.035)}
+.profile-handle span,.credential-kicker{font:9px var(--mono);letter-spacing:1px;color:var(--accent)}
+.profile-handle strong{font:600 13px var(--mono);color:var(--ink)}
+.experience-points{margin:12px 0 16px;padding-left:19px;color:var(--muted);line-height:1.8}
+.experience-points li{padding-left:4px;margin:3px 0}
+.experience-project-title{margin:19px 0 5px;font-size:13px;color:var(--ink);font-weight:700}
+.credentials-section{background:rgba(255,255,255,.16)}
+.credentials-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.credential-card{padding:23px 24px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.28);transition:transform .25s,border-color .25s}
+.credential-card:hover{transform:translateY(-4px);border-color:rgba(243,33,43,.45)}
+.credential-card h3{font-size:17px;line-height:1.35;margin:9px 0}
+.credential-card p:not(.credential-kicker){color:var(--muted);font-size:13px;line-height:1.65;margin:0}
+.credential-card time{display:block;margin-top:12px;font:10px var(--mono);color:var(--muted)}
+.credential-kicker{margin:0}
+.profile-extras{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:24px;color:var(--muted);font-size:13px}
+.profile-extras b{color:var(--ink);margin-right:7px}
+@media(max-width:700px){.credentials-grid{grid-template-columns:1fr}.profile-handle{flex-wrap:wrap}}

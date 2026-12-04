@@ -36,3 +36,14 @@ Files: `index.html`, `styles.css`, `script.js`, `README.md`.
 
 ## Automatic AI Build Tour
 Click **Start AI Build Tour** once. It automatically scrolls through all six sections, moves five specialist cursors, highlights the active section, and updates the build log. No repeated clicks are needed. This is a front-end animation simulating agent collaboration; it does not call real AI services.
+
+
+## Personalization from resume
+- Added EPAM / UBS and Infosys experience with the project details supplied in the resume.
+- Added WorkMate AI, HomeKart, Smart Agriculture, Amazon Pay and Air Canada project summaries.
+- Added technical skills, education, certifications and languages.
+- Updated the public handle to `@ersanjaymatrix`.
+- Included `Sanjay-Kumar-Resume.pdf`; the Resume buttons point to this file.
+- Contact email: `ersanjay426@gmail.com`.
+
+Before publishing, verify that your public LinkedIn, GitHub, Instagram and X profile URLs use the `ersanjaymatrix` handle. If any platform uses a different URL format, edit that anchor in `index.html`.

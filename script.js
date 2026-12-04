@@ -116,9 +116,9 @@ function startTour(){if(tourRunning){resetTour();tourToast.classList.remove("sho
 tourButton.addEventListener("click",startTour);
 // Personalize links here before publishing.
 const PROFILE = {
-  linkedin: "",              // e.g. https://www.linkedin.com/in/your-profile/
-  email: "",                 // e.g. sanjay@example.com
-  resume: ""                 // e.g. ./Sanjay-Kumar-Resume.pdf
+  linkedin: "https://www.linkedin.com/in/ersanjaymatrix",
+  email: "ersanjay426@gmail.com",
+  resume: "./Sanjay-Kumar-Resume.pdf"
 };
 const setLink = (id, url, fallbackMessage) => {
   const el = document.getElementById(id);
